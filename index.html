@@ -3,148 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daadi Maa Masala | Traditional Spices & Timeless Family Flavour</title>
-  <meta name="description" content="Bring home the warmth of traditional cooking with Daadi Maa Masala. Discover family flavour, kitchen wisdom and spices made for today's table.">
+  <meta name="theme-color" content="#242a2d">
+  <title>Daadi Maa Masala | Traditional Taste, Made for Today</title>
+  <meta name="description" content="Discover Daadi Maa spices, recipe mixes, salts and family recipes inspired by traditional kitchens.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="components.css">
-  <link rel="stylesheet" href="corporate-layout.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement">Timeless flavour <span>•</span> Passed on with love</div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Daadi Maa Masala home">
-      <span class="brand-pack-logo" aria-hidden="true"></span>
-      <span><strong>Daadi Maa</strong><small>MASALA</small></span>
-    </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
-    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="#products">Our Masalas</a><a href="#story">Our Story</a><a href="#recipes">Recipes</a><a href="#quality">Our Promise</a>
-    </nav>
-    <a class="button button-small header-cta" href="#contact">Enquire to Order</a>
-  </header>
-  <nav class="category-rail" aria-label="Product categories">
-    <div class="wrap category-rail__inner">
-      <a href="#products">Chilli &amp; Heat</a><a href="#products">Recipe Blends</a><a href="#products">Plain Spices</a><a href="#products">Everyday Essentials</a><a href="#recipes">Family Recipes</a>
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Daadi Maa Masala home"><img src="assets/daadi-maa-logo.png" alt="Daadi Maa Masala"></a>
+      <div class="header-tools">
+        <form class="search-box" id="header-search" role="search"><label class="sr-only" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search..."><button aria-label="Search"><i></i></button></form>
+        <label class="select-box"><span class="sr-only">Region</span><select><option>Pakistan</option><option selected>North America - USA</option><option>United Kingdom</option><option>Middle East - UAE</option></select></label>
+        <label class="select-box language"><span class="sr-only">Language</span><select><option>English</option><option>Urdu</option></select></label>
+      </div>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><i class="sr-only">Menu</i></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <div class="nav-item"><a class="nav-parent-link" href="about.html">About <i></i></a><div class="dropdown"><a href="about.html">Our Story</a><a href="about.html#values">Our Values</a><a href="about.html#quality">Our Promise</a></div></div>
+        <a href="heritage.html">Our Heritage</a><a href="community.html">Daadi Maa Shares</a>
+        <div class="nav-item"><button>Products <i></i></button><div class="dropdown"><a href="products.html#mixes">Recipe Blends</a><a href="products.html#plain">Plain Spices</a><a href="products.html#salt">Salt Range</a></div></div>
+        <a href="products.html">Shop</a><a href="recipes.html">Recipes</a><a href="contact.html">Contact Us</a>
+      </nav>
+      <a class="kitchen-badge" href="recipes.html"><small>DAADI MAA'S</small><strong>KITCHEN</strong></a>
     </div>
-  </nav>
+  </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-shade"></div>
-      <div class="hero-content wrap reveal">
-        <p class="eyebrow light">From her kitchen to yours · دادی ماں کے ہاتھوں کا ذائقہ</p>
-        <h1>Her Secret Was<br>Always in the <em>Masala.</em></h1>
-        <p>Before recipes were saved on phones, they were remembered by heart. Bring the warmth, wisdom and time-honoured flavour of Daadi Maa’s kitchen to every meal you make today.</p>
-        <div class="hero-actions"><a class="button" href="#products">Explore Our Masalas</a><a class="text-link light-link" href="#recipes">Cook with Daadi Maa <span>→</span></a></div>
-      </div>
-      <div class="hero-note"><span>✦</span><p><small>OUR PROMISE</small>From her hands to yours—and one day, from yours to theirs.</p></div>
+    <section class="hero" id="home" aria-label="Featured highlights">
+      <article class="hero-slide active" style="--hero:url('assets/hero-spices.png')"><div class="hero-overlay"></div><div class="hero-copy"><small>FROM HER KITCHEN TO YOURS</small><h1>Authentic taste.<br><em>A living tradition.</em></h1><p>Carefully balanced spices and recipe blends inspired by the flavours families remember.</p><div class="hero-actions"><a class="cta" href="products.html">Explore products</a><a class="hero-secondary" href="about.html">Our story →</a></div></div></article>
+      <article class="hero-slide" style="--hero:url('assets/lifestyle-bombay-biryani.jpeg')"><div class="hero-overlay"></div><div class="hero-copy"><small>A CELEBRATION IN EVERY LAYER</small><h1>Bring everyone<br><em>to the table.</em></h1><p>Make fragrant, full-flavoured biryani with the warmth and confidence of Daadi Maa's kitchen.</p><a class="cta" href="recipes.html#biryani">Cook the recipe</a></div></article>
+      <article class="hero-slide" style="--hero:url('assets/lifestyle-qorma.jpeg')"><div class="hero-overlay"></div><div class="hero-copy"><small>AUTHENTIC FLAVOUR, SIMPLY MADE</small><h1>Tradition you<br><em>can taste.</em></h1><p>Carefully balanced masalas that turn everyday ingredients into unforgettable family favourites.</p><a class="cta" href="about.html">Discover our story</a></div></article>
+      <button class="hero-arrow prev" aria-label="Previous slide">‹</button><button class="hero-arrow next" aria-label="Next slide">›</button>
+      <div class="hero-dots" aria-label="Choose slide"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
     </section>
 
-    <section class="intro section wrap">
-      <div class="section-heading reveal"><p class="eyebrow">The flavour that connects us</p><h2><span class="stacked-title">Get to<br>know<br>us.</span><span class="title-explainer">Every family has a flavour<br><em>that feels like home.</em></span></h2></div>
-      <div class="intro-copy reveal"><p class="lead">It might be the aroma of tadka filling the house, the biryani prepared for every celebration, or the comforting daal that always tasted better from Daadi Maa’s hands.</p><p>These flavours become part of who we are. Daadi Maa Masala preserves that connection—helping modern families recreate the food they grew up loving and pass it on.</p><a class="text-link" href="#story">Discover our story <span>→</span></a></div>
-      <div class="pillars">
-        <article class="reveal"><span class="icon">❋</span><h3>Carefully Chosen</h3><p>Spices selected for their colour, aroma, and distinctive character.</p></article>
-        <article class="reveal"><span class="icon">◉</span><h3>Traditionally Inspired</h3><p>Balanced blends where every ingredient has a purpose.</p></article>
-        <article class="reveal"><span class="icon">✦</span><h3>Made for Modern Kitchens</h3><p>Dependable flavour for weekday meals and family feasts alike.</p></article>
-      </div>
-      <div class="trust-strip reveal" aria-label="Daadi Maa brand values">
-        <div class="trust-item"><span aria-hidden="true">✦</span><div><strong>Authentic Character</strong><small>Flavour inspired by home</small></div></div>
-        <div class="trust-item"><span aria-hidden="true">◌</span><div><strong>Thoughtful Balance</strong><small>Every spice has a purpose</small></div></div>
-        <div class="trust-item"><span aria-hidden="true">♥</span><div><strong>Family at Heart</strong><small>Made for meals shared together</small></div></div>
-      </div>
+    <section class="welcome section"><div class="wrap welcome-grid"><div><p class="eyebrow">WELCOME TO DAADI MAA</p><h2>Flavours that feel<br><span>like home.</span></h2></div><div><p class="lead">Some recipes are written down. The best ones are remembered.</p><p>Daadi Maa Masala carries generations of kitchen wisdom into today's homes. Every spice and blend is selected to help you cook familiar dishes with dependable colour, aroma and balance.</p><a class="line-link" href="#story">Get to know us <b>→</b></a></div></div></section>
+
+    <section class="category-showcase" aria-label="Product categories">
+      <a href="#products" data-category-link="mixes" class="category-panel panel-mixes"><span>01</span><small>COOK THE CLASSICS</small><strong>Recipe<br>Blends</strong><b>Discover the range →</b></a>
+      <a href="#products" data-category-link="plain" class="category-panel panel-spices"><span>02</span><small>EVERYDAY ESSENTIALS</small><strong>Plain<br>Spices</strong><b>Discover the range →</b></a>
+      <a href="#products" data-category-link="salt" class="category-panel panel-salt"><span>03</span><small>FROM KITCHEN TO TABLE</small><strong>Salt<br>Range</strong><b>Discover the range →</b></a>
     </section>
 
-    <section id="products" class="products section">
-      <div class="wrap">
-        <div class="section-top reveal"><div><p class="eyebrow">From our masala dabba</p><h2><span class="stacked-title">Our<br>mixes.</span><span class="title-explainer">A masala for every<br><em>family favourite.</em></span></h2></div><p>The right blend adds depth without overpowering the dish. Meet the everyday essentials that make good cooking feel instinctive.</p></div>
-        <div class="filter-tabs reveal" role="group" aria-label="Filter products">
-          <button class="filter-tab is-active" type="button" data-filter="all">All Products</button><button class="filter-tab" type="button" data-filter="plain">Plain Spices</button><button class="filter-tab" type="button" data-filter="mixes">Recipe Blends</button><button class="filter-tab" type="button" data-filter="salt">Salt Range</button><button class="filter-tab" type="button" data-filter="everyday">Everyday</button>
-        </div>
-        <div class="product-grid" id="product-grid">
-          <article class="product-card featured-product reveal" data-category="plain everyday"><div class="product-card__badge">Featured</div><div class="product-photo"><img src="assets/red-chilli-flakes.jpeg" alt="Daadi Maa Red Chilli Flakes packet"></div><div class="product-card__body"><p class="tag">CHILLI &amp; HEAT</p><h3>Red Chilli Flakes</h3><p>Bold flakes for pizza, pasta, marinades, snacks and everyday favourites.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="plain everyday"><div class="product-photo"><img src="assets/coriander-powder.jpeg" alt="Daadi Maa Coriander Powder packet"></div><div class="product-card__body"><p class="tag">PLAIN SPICE</p><h3>Coriander Powder</h3><p>A versatile everyday spice for curries, vegetables, lentils and marinades.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo"><img src="assets/fish-masala-powder.jpeg" alt="Daadi Maa Fish Masala Powder packet"></div><div class="product-card__body"><p class="tag">RECIPE BLEND</p><h3>Fish Masala Powder</h3><p>A savoury spice blend for fried, grilled and homestyle fish dishes.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo"><img src="assets/tikka-boti-powder.jpeg" alt="Daadi Maa Tikka Boti Powder packet"></div><div class="product-card__body"><p class="tag">RECIPE BLEND</p><h3>Tikka Boti Powder</h3><p>A lively blend for deeply seasoned tikka, boti and barbecue favourites.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="plain everyday"><div class="product-photo"><img src="assets/black-pepper.jpeg" alt="Daadi Maa Black Pepper packet"></div><div class="product-card__body"><p class="tag">PLAIN SPICE</p><h3>Black Pepper</h3><p>Warm, peppery character for eggs, soups, marinades and everyday cooking.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="plain everyday"><div class="product-photo"><img src="assets/turmeric-powder.jpeg" alt="Daadi Maa Turmeric Powder packet"></div><div class="product-card__body"><p class="tag">PLAIN SPICE</p><h3>Turmeric Powder</h3><p>Earthy flavour and familiar golden colour for everyday family meals.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="plain everyday"><div class="product-photo"><img src="assets/red-chilli-powder.jpeg" alt="Daadi Maa Red Chilli Powder packet"></div><div class="product-card__body"><p class="tag">CHILLI &amp; HEAT</p><h3>Red Chilli Powder</h3><p>Vibrant colour and confident heat for curries, chutneys and marinades.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes everyday"><div class="product-photo"><img src="assets/garam-masala-powder.jpeg" alt="Daadi Maa Garam Masala Powder packet"></div><div class="product-card__body"><p class="tag">RECIPE BLEND</p><h3>Garam Masala Powder</h3><p>A warm finishing blend for curries, daal, vegetables and rice dishes.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="salt everyday"><div class="product-photo"><img src="assets/pure-refined-salt.jpeg" alt="Daadi Maa Pure Refined Salt packet"></div><div class="product-card__body"><p class="tag">SALT RANGE</p><h3>Pure Refined Salt</h3><p>An everyday kitchen essential for cooking, seasoning and serving.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="salt everyday"><div class="product-photo"><img src="assets/iodized-salt.jpeg" alt="Daadi Maa Iodized Salt packet"></div><div class="product-card__body"><p class="tag">SALT RANGE</p><h3>Iodized Salt</h3><p>A practical everyday salt for family cooking and table seasoning.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="salt"><div class="product-photo"><img src="assets/himalayan-pink-salt.jpeg" alt="Daadi Maa Himalayan Pink Salt packet"></div><div class="product-card__body"><p class="tag">SALT RANGE</p><h3>Himalayan Pink Salt</h3><p>Distinctive pink salt for seasoning, finishing and everyday recipes.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo catalogue-photo"><img src="assets/catalogue/qorma-mix.png" alt="Daadi Maa Qorma Recipe Mix packet from the catalogue"></div><div class="product-card__body"><p class="tag">RECIPE BLEND</p><h3>Qorma Mix</h3><p>A traditional recipe blend for a rich, aromatic and comforting qorma.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo catalogue-photo"><img src="assets/catalogue/achar-gosht.png" alt="Daadi Maa Achar Gosht Masala Mix packet from the catalogue"></div><div class="product-card__body"><p class="tag">RECIPE BLEND</p><h3>Achar Gosht</h3><p>Tangy, savoury character for the much-loved achar gosht family favourite.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo catalogue-photo"><img src="assets/catalogue/kabuli-pulao-masala.png" alt="Daadi Maa Kabuli Pulao Masala Mix packet from the catalogue"></div><div class="product-card__body"><p class="tag">RICE BLEND</p><h3>Kabuli Pulao Masala</h3><p>Aromatic seasoning for fragrant rice, tender meat and classic pulao.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes"><div class="product-photo catalogue-photo"><img src="assets/catalogue/bombay-biryani-masala.png" alt="Daadi Maa Bombay Biryani Masala Mix packet from the catalogue"></div><div class="product-card__body"><p class="tag">RICE BLEND</p><h3>Bombay Biryani Masala</h3><p>A lively biryani blend with warmth, aroma and celebration in every layer.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes everyday"><div class="product-photo catalogue-photo"><img src="assets/catalogue/peshawari-chatpatta-masala.png" alt="Daadi Maa Peshawari Chatpatta Masala packet from the catalogue"></div><div class="product-card__body"><p class="tag">PESHAWARI SPECIAL</p><h3>Peshawari Chatpatta Masala</h3><p>A bright, tangy masala for snacks, chaat and flavour-packed favourites.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-          <article class="product-card reveal" data-category="mixes everyday"><div class="product-photo catalogue-photo"><img src="assets/catalogue/curry-powder.png" alt="Daadi Maa Curry Powder Masala Mix packet from the catalogue"></div><div class="product-card__body"><p class="tag">EVERYDAY BLEND</p><h3>Curry Powder</h3><p>A versatile masala mix for homestyle meat, vegetable and lentil curries.</p><a class="card-action" href="#contact">Enquire to order <span>→</span></a></div></article>
-        </div>
-        <div class="center"><a class="button button-dark" href="#contact">Explore All Masalas</a></div>
-      </div>
-    </section>
+    <section class="products section" id="products"><div class="wrap"><header class="section-title"><p class="eyebrow">OUR PRODUCTS</p><h2>Find your family<br><span>favourite.</span></h2><p>From everyday essentials to complete recipe blends, there is a Daadi Maa masala for every table.</p></header><div class="filter-tabs"><button class="active" data-filter="all">All Products</button><button data-filter="mixes">Recipe Blends</button><button data-filter="plain">Plain Spices</button><button data-filter="salt">Salt Range</button></div><div class="product-grid" id="product-grid">
+      <article data-category="plain"><img src="assets/red-chilli-flakes.jpeg" alt="Daadi Maa Red Chilli Flakes"><small>CHILLI &amp; HEAT</small><h3>Red Chilli Flakes</h3><p>Bold flakes for pizza, pasta, marinades and snacks.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="plain"><img src="assets/coriander-powder.jpeg" alt="Daadi Maa Coriander Powder"><small>PLAIN SPICE</small><h3>Coriander Powder</h3><p>Fresh, fragrant character for curries and marinades.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/fish-masala-powder.jpeg" alt="Daadi Maa Fish Masala Powder"><small>RECIPE BLEND</small><h3>Fish Masala Powder</h3><p>A savoury blend for fried, grilled and homestyle fish.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/tikka-boti-powder.jpeg" alt="Daadi Maa Tikka Boti Powder"><small>RECIPE BLEND</small><h3>Tikka Boti Powder</h3><p>Deep seasoning for tikka, boti and barbecue favourites.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="plain"><img src="assets/black-pepper.jpeg" alt="Daadi Maa Black Pepper"><small>PLAIN SPICE</small><h3>Black Pepper</h3><p>Warm peppery flavour for everyday cooking.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="plain"><img src="assets/turmeric-powder.jpeg" alt="Daadi Maa Turmeric Powder"><small>PLAIN SPICE</small><h3>Turmeric Powder</h3><p>Earthy aroma and familiar golden colour.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="plain"><img src="assets/red-chilli-powder.jpeg" alt="Daadi Maa Red Chilli Powder"><small>CHILLI &amp; HEAT</small><h3>Red Chilli Powder</h3><p>Vibrant colour and confident heat.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/garam-masala-powder.jpeg" alt="Daadi Maa Garam Masala Powder"><small>RECIPE BLEND</small><h3>Garam Masala Powder</h3><p>A warm finishing blend for curries and daal.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="salt"><img src="assets/pure-refined-salt.jpeg" alt="Daadi Maa Pure Refined Salt"><small>SALT RANGE</small><h3>Pure Refined Salt</h3><p>An essential for cooking and seasoning.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="salt"><img src="assets/iodized-salt.jpeg" alt="Daadi Maa Iodized Salt"><small>SALT RANGE</small><h3>Iodized Salt</h3><p>Practical everyday salt for family cooking.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="salt"><img src="assets/himalayan-pink-salt.jpeg" alt="Daadi Maa Himalayan Pink Salt"><small>SALT RANGE</small><h3>Himalayan Pink Salt</h3><p>Distinctive pink salt for seasoning and finishing.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/catalogue/qorma-mix.png" alt="Daadi Maa Qorma Mix"><small>RECIPE BLEND</small><h3>Qorma Mix</h3><p>A rich, aromatic blend for comforting qorma.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/catalogue/achar-gosht.png" alt="Daadi Maa Achar Gosht"><small>RECIPE BLEND</small><h3>Achar Gosht</h3><p>Tangy, savoury flavour for a family favourite.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/catalogue/kabuli-pulao-masala.png" alt="Daadi Maa Kabuli Pulao Masala"><small>RICE BLEND</small><h3>Kabuli Pulao Masala</h3><p>Aromatic seasoning for fragrant classic pulao.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/catalogue/bombay-biryani-masala.png" alt="Daadi Maa Bombay Biryani Masala"><small>RICE BLEND</small><h3>Bombay Biryani Masala</h3><p>Warmth and celebration in every layer.</p><a href="#contact">Enquire now →</a></article>
+      <article data-category="mixes"><img src="assets/catalogue/peshawari-chatpatta-masala.png" alt="Daadi Maa Peshawari Chatpatta Masala"><small>PESHAWARI SPECIAL</small><h3>Peshawari Chatpatta Masala</h3><p>A bright, tangy masala for snacks and chaat.</p><a href="#contact">Enquire now →</a></article>
+    </div></div></section>
 
-    <section id="story" class="story section">
-      <div class="story-pattern" aria-hidden="true"></div>
-      <div class="wrap story-grid">
-        <figure class="story-visual story-portrait reveal"><img src="assets/daadi-maa-portrait.png" alt="A warm portrait of Daadi Maa beside her traditional masala dabba"><figcaption>Recipes remembered.<br>Wisdom passed on.</figcaption><div class="stamp">MADE WITH<br>CARE &amp; WISDOM</div></figure>
-        <div class="story-copy reveal"><p class="eyebrow light">The story behind the name</p><h2>Some recipes are written down.<br><em>The best ones are remembered.</em></h2><p class="lead">Daadi Maa rarely needed measuring spoons.</p><p>She understood food through instinct—the colour of perfectly browned onions, the fragrance of freshly opened spices, and the moment a masala had cooked just enough.</p><p>Her recipes travelled through the family as memories, habits and little pieces of wisdom. Daadi Maa Masala carries that spirit forward, honouring traditional flavour while making it easier to bring into the rhythm of modern family life.</p><blockquote>“We do not simply preserve recipes. We preserve the feelings attached to them.”</blockquote></div>
-      </div>
-    </section>
+    <section class="story" id="story"><div class="story-image"><img src="assets/daadi-maa-portrait.png" alt="Portrait of Daadi Maa beside her masala dabba"></div><div class="story-copy"><p class="eyebrow">THE STORY BEHIND THE NAME</p><h2>Recipes passed down.<br><span>Love carried forward.</span></h2><p class="lead">Daadi Maa rarely needed measuring spoons.</p><p>She understood food through instinct—the colour of perfectly browned onions, the fragrance of freshly opened spices and the moment a masala had cooked just enough. Her recipes travelled through our family as memories, habits and small pieces of wisdom.</p><p>Daadi Maa Masala carries that spirit forward, honouring traditional flavour while making it easier to bring into modern family life.</p><a class="light-link" href="#quality">Our promise →</a></div></section>
 
-    <section class="generations section">
-      <div class="wrap generations-grid">
-        <div class="generation-copy reveal"><p class="eyebrow">A living tradition</p><h2>From her hands<br><em>to yours.</em></h2><p>Once, Daadi Maa cooked for her children. Years later, those children recreate her dishes for families of their own.</p><p>The kitchens may have changed. Cooking may be faster. Families may live farther apart. But the flavour that feels like home remains the same.</p><a class="text-link" href="#recipes">Cook a family favourite <span>→</span></a></div>
-        <div class="generation-path reveal" aria-label="Her recipe becomes your kitchen and their memory"><div><span>01</span><strong>Her Recipe</strong><small>Wisdom remembered</small></div><i>→</i><div><span>02</span><strong>Your Kitchen</strong><small>Tradition made today</small></div><i>→</i><div><span>03</span><strong>Their Memory</strong><small>Love carried forward</small></div></div>
-      </div>
-    </section>
+    <section class="recipes section" id="recipes"><div class="wrap"><header class="section-title light"><p class="eyebrow">FROM DAADI MAA'S KITCHEN</p><h2>Cook, share and<br><span>make it yours.</span></h2></header><div class="recipe-grid"><article><img src="assets/lifestyle-bombay-biryani.jpeg" alt="Bombay biryani"><div><small>60 MIN · SERVES 6</small><h3>Bombay Biryani</h3><p>Layered rice, tender meat and an aroma that gathers the family.</p><a href="#contact">View recipe →</a></div></article><article><img src="assets/lifestyle-qorma.jpeg" alt="Celebration qorma"><div><small>45 MIN · SERVES 4</small><h3>Celebration Qorma</h3><p>Deeply savoury, warmly spiced and made for sharing.</p><a href="#contact">View recipe →</a></div></article><article><img src="assets/lifestyle-curry-powder.jpeg" alt="Homestyle curry"><div><small>35 MIN · SERVES 4</small><h3>Homestyle Curry</h3><p>A balanced, comforting curry for the everyday table.</p><a href="#contact">View recipe →</a></div></article></div></div></section>
 
-    <section id="quality" class="quality section wrap">
-      <div class="section-heading center-heading reveal"><p class="eyebrow">Our promise</p><h2>Care you can <em>taste.</em></h2><p>The flavour of a finished dish begins long before the packet reaches your kitchen.</p></div>
-      <div class="quality-grid">
-        <article class="reveal"><div class="number">01</div><h3>Characterful Spices</h3><p>Selected with attention to natural aroma, colour, and flavour.</p></article>
-        <article class="reveal"><div class="number">02</div><h3>Thoughtful Balance</h3><p>Blends designed to complement the dish, never overwhelm it.</p></article>
-        <article class="reveal"><div class="number">03</div><h3>Packed with Care</h3><p>Thoughtful packaging helps protect the flavour inside.</p></article>
-        <article class="reveal"><div class="number">04</div><h3>Kitchen Confidence</h3><p>Dependable flavour that helps every cook serve with pride.</p></article>
-      </div>
-    </section>
+    <section class="quality section" id="quality"><div class="wrap"><header class="section-title"><p class="eyebrow">OUR PROMISE</p><h2>Care you can<br><span>taste.</span></h2></header><div class="quality-grid"><article><b>01</b><h3>Carefully Chosen</h3><p>Spices selected for natural aroma, colour and character.</p></article><article><b>02</b><h3>Thoughtfully Balanced</h3><p>Blends that complement the dish without overpowering it.</p></article><article><b>03</b><h3>Packed with Care</h3><p>Packaging designed to help protect the flavour inside.</p></article><article><b>04</b><h3>Made for Families</h3><p>Dependable taste for weekday meals and celebrations.</p></article></div></div></section>
 
-    <section id="recipes" class="recipes section">
-      <div class="wrap">
-        <div class="section-top reveal"><div><p class="eyebrow">From Daadi Maa’s recipe book</p><h2>Cook the classics.<br><em>Make them your own.</em></h2></div><p>Traditional cooking should feel inspiring, not intimidating. Start with these comforting family favourites.</p></div>
-        <div class="recipe-grid">
-          <article class="recipe-card reveal"><div class="food"><img src="assets/lifestyle-qorma.jpeg" alt="Daadi Maa qorma served with fragrant rice"></div><div><p class="tag">45 MIN · SERVES 4</p><h3>Celebration Qorma</h3><p>Deeply savoury, warmly spiced and made for sharing with fresh roti or rice.</p><a href="#contact">View recipe →</a></div></article>
-          <article class="recipe-card reveal"><div class="food"><img src="assets/lifestyle-bombay-biryani.jpeg" alt="Bombay biryani with Daadi Maa masala"></div><div><p class="tag">60 MIN · SERVES 6</p><h3>Bombay Biryani</h3><p>Layered rice, delicate aromatics, and the kind of aroma that gathers a crowd.</p><a href="#contact">View recipe →</a></div></article>
-          <article class="recipe-card reveal"><div class="food"><img src="assets/lifestyle-curry-powder.jpeg" alt="Homestyle curry prepared with Daadi Maa Curry Powder"></div><div><p class="tag">35 MIN · SERVES 4</p><h3>Homestyle Curry</h3><p>A comforting family curry with a balanced blend of familiar spices.</p><a href="#contact">View recipe →</a></div></article>
-        </div>
-        <aside class="tip reveal"><span>✦</span><div><p>DAADI MAA’S TIP · دادی ماں کا مشورہ</p><q>Bhuno the masala patiently until the oil begins to separate. That extra minute is often where the flavour comes alive.</q></div></aside>
-        <div class="section-cta reveal"><div><small>Hungry for more?</small><strong>Discover recipes for every kind of family table.</strong></div><a class="button button-dark" href="#contact">Explore All Recipes</a></div>
-      </div>
-    </section>
-
-    <section id="contact" class="community section">
-      <div class="wrap community-grid">
-        <div class="reveal"><p class="eyebrow light">Every kitchen has a story</p><h2>Come, sit in<br><em>Daadi Maa’s kitchen.</em></h2><p>Join us for family recipes, seasonal cooking ideas and the little pieces of kitchen wisdom that deserve to be passed on.</p></div>
-        <form class="signup reveal" id="signup-form"><label for="email">Your email address</label><div><input id="email" type="email" placeholder="you@example.com" required><button class="button" type="submit">Join the Family</button></div><p class="form-note">A little kitchen wisdom, delivered with warmth.</p><p class="success" role="status" hidden>Welcome to the family! This demo form is ready to connect to your email service.</p></form>
-      </div>
-    </section>
-
-    <section class="action-panels" aria-label="Connect with Daadi Maa">
-      <a class="action-panel action-panel--family" href="#contact"><small>Recipes, stories &amp; opportunities</small><strong>Join the<br>Daadi Maa family</strong><span>Discover more →</span></a>
-      <a class="action-panel action-panel--partner" href="#contact"><small>Bring tradition to more tables</small><strong>Become a<br>distribution partner</strong><span>Enquire now →</span></a>
-      <a class="action-panel action-panel--newsletter" href="#contact"><small>Kitchen wisdom in your inbox</small><strong>Newsletter<br>subscription</strong><span>Join now →</span></a>
-    </section>
+    <section class="community" id="community"><div><small>RECIPES · STORIES · KITCHEN WISDOM</small><h2>Join the Daadi Maa family.</h2><p>Discover food that brings people together and traditions worth passing on.</p></div><form id="signup-form"><label for="email">Your email address</label><div><input id="email" type="email" placeholder="you@example.com" required><button>Join now</button></div><p class="success" hidden>Welcome to the family!</p></form></section>
   </main>
 
-  <footer>
-    <div class="wrap footer-grid"><div><a class="brand footer-brand" href="#"><span class="brand-pack-logo" aria-hidden="true"></span><span><strong>Daadi Maa</strong><small>MASALA</small></span></a><p>Traditional flavour, trusted care, and the warmth of home in every pack.</p></div><div><h3>Explore</h3><a href="#products">Our Masalas</a><a href="#story">Our Story</a><a href="#recipes">Recipes</a></div><div><h3>Connect</h3><a href="#contact">Contact Us</a><a href="#contact">Share Your Recipe</a><a href="#contact">Stockists</a></div><div><h3>A little reminder</h3><p>Food tastes better when it’s shared.</p><span class="footer-flower">❋</span></div></div>
-    <div class="wrap footer-bottom"><p>© <span id="year"></span> Daadi Maa Masala. All rights reserved.</p><p>Made with tradition. Served with love.</p></div>
-  </footer>
+  <footer id="contact"><div class="footer-main wrap"><div><a class="footer-logo" href="#home"><img src="assets/daadi-maa-logo.png" alt="Daadi Maa Masala"></a><p>Traditional flavour, trusted care and the warmth of home in every pack.</p></div><div><h3>Company</h3><a href="#story">About Us</a><a href="#quality">Our Promise</a><a href="#contact">Contact Us</a></div><div><h3>Explore</h3><a href="#products">Products</a><a href="#recipes">Recipes</a><a href="#community">Daadi Maa Shares</a></div><div><h3>Get in touch</h3><a href="mailto:hello@daadimaamasala.com">hello@daadimaamasala.com</a><a href="tel:+923001234567">+92 300 123 4567</a><p>Pakistan</p></div></div><div class="footer-bottom wrap"><span>© <span id="year"></span> Daadi Maa Masala. All rights reserved.</span><span>Made with tradition. Served with love.</span></div></footer>
 </body>
 </html>

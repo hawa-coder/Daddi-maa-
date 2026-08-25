@@ -1,45 +1,53 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.main-nav');
+const menuButton=document.querySelector('.menu-toggle');
+const navigation=document.querySelector('.main-nav');
+menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));navigation.classList.toggle('open',!open);document.body.classList.toggle('menu-open',!open)});
+navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}));
+document.querySelectorAll('.nav-item>button').forEach(button=>button.addEventListener('click',()=>button.parentElement.classList.toggle('open')));
 
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!open));
-  navigation.classList.toggle('open', !open);
-});
+const slides=[...document.querySelectorAll('.hero-slide')];
+const dots=[...document.querySelectorAll('.hero-dots button')];
+let slideIndex=0;
+function showSlide(index){slideIndex=(index+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===slideIndex));dots.forEach((dot,i)=>dot.classList.toggle('active',i===slideIndex))}
+if(slides.length){document.querySelector('.hero-arrow.next').addEventListener('click',()=>showSlide(slideIndex+1));document.querySelector('.hero-arrow.prev').addEventListener('click',()=>showSlide(slideIndex-1));dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));let sliderTimer=setInterval(()=>showSlide(slideIndex+1),6500);document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(sliderTimer))}
 
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navigation.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-}));
+const filterButtons=[...document.querySelectorAll('[data-filter]')];
+function filterProducts(category,query=''){filterButtons.forEach(button=>button.classList.toggle('active',button.dataset.filter===category&&!query));document.querySelectorAll('#product-grid article').forEach(card=>{const categoryMatch=category==='all'||card.dataset.category===category;const queryMatch=!query||card.textContent.toLowerCase().includes(query);card.hidden=!(categoryMatch&&queryMatch)})}
+filterButtons.forEach(button=>button.addEventListener('click',()=>filterProducts(button.dataset.filter)));
+document.querySelectorAll('[data-category-link]').forEach(link=>link.addEventListener('click',()=>filterProducts(link.dataset.categoryLink)));
+const headerSearch=document.querySelector('#header-search');if(headerSearch)headerSearch.addEventListener('submit',event=>{event.preventDefault();const query=document.querySelector('#product-search').value.trim();if(document.querySelector('#product-grid')){filterProducts('all',query.toLowerCase());document.querySelector('#products').scrollIntoView({behavior:'smooth'})}else{location.href=`products.html?q=${encodeURIComponent(query)}`}});
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+const revealItems=document.querySelectorAll('.reveal');
+if(revealItems.length){
+  if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>revealObserver.observe(item))}
+  else revealItems.forEach(item=>item.classList.add('visible'));
+}
 
-document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+const signup=document.querySelector('#signup-form');if(signup)signup.addEventListener('submit',event=>{event.preventDefault();event.currentTarget.querySelector('.success').hidden=false;event.currentTarget.querySelector('input').value=''});
+document.querySelectorAll('#year').forEach(year=>year.textContent=new Date().getFullYear());
+const params=new URLSearchParams(location.search);if(params.get('q')&&document.querySelector('#product-grid')){document.querySelector('#product-search').value=params.get('q');filterProducts('all',params.get('q').toLowerCase())}
 
-document.querySelector('#signup-form').addEventListener('submit', event => {
-  event.preventDefault();
-  event.currentTarget.querySelector('.success').hidden = false;
-  event.currentTarget.querySelector('input').value = '';
-});
+const slugify=value=>value.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+document.querySelectorAll('.product-grid article').forEach(card=>{const title=card.querySelector('h3');const link=card.querySelector('a');if(title&&link){link.href=`product.html?id=${slugify(title.textContent)}`;link.textContent='View product →'}});
+document.querySelectorAll('.main-nav>a').forEach(link=>{if(link.textContent.trim()==='Shop'){link.textContent='Partners';link.href='partners.html'}});
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelectorAll('.select-box select').forEach(select=>{const key=select.getAttribute('aria-label')==='Language'?'daadiLanguage':'daadiRegion';const saved=localStorage.getItem(key);if(saved&&[...select.options].some(option=>option.value===saved))select.value=saved;select.addEventListener('change',()=>{localStorage.setItem(key,select.value);if(key==='daadiLanguage'){document.documentElement.lang=select.value==='Urdu'?'ur':'en';document.documentElement.dir=select.value==='Urdu'?'rtl':'ltr';document.body.classList.toggle('urdu-mode',select.value==='Urdu')}})});
+const contactNote=document.querySelector('.contact-grid');if(contactNote){const note=document.createElement('p');note.className='business-note';note.textContent='Contact details shown on this demonstration website must be replaced with verified business information before publication.';contactNote.prepend(note)}
+document.title=document.title.replaceAll('Daddi Maa','Daadi Maa');const brandWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const brandNodes=[];while(brandWalker.nextNode())brandNodes.push(brandWalker.currentNode);brandNodes.forEach(node=>{if(!['SCRIPT','STYLE'].includes(node.parentElement?.tagName))node.nodeValue=node.nodeValue.replaceAll('Daddi Maa','Daadi Maa').replaceAll('DADDI MAA','DAADI MAA').replaceAll('daddimaa','daadimaa')});
+if(location.pathname.endsWith('/about.html')||location.pathname.endsWith('about.html')){document.querySelectorAll('a[href="about.html#values"]').forEach(link=>{link.href='about.html#research';link.textContent='Research & Development'});document.querySelectorAll('a[href="about.html#quality"]').forEach(link=>link.textContent='Quality Operations')}
+document.querySelectorAll('a[href^="mailto:hello@"],a[href^="tel:+923001234567"]').forEach(link=>{link.removeAttribute('href');link.textContent='Official contact details coming soon';link.classList.add('pending-detail')});
+if(location.pathname.endsWith('contact.html'))document.querySelectorAll('#details p').forEach(item=>{if(/Phone|Office/.test(item.textContent))item.remove()});
 
-document.querySelectorAll('.filter-tab').forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll('.filter-tab').forEach(tab => {
-      tab.classList.toggle('is-active', tab === button);
-    });
-    document.querySelectorAll('#product-grid .product-card').forEach(card => {
-      const categories = card.dataset.category.split(' ');
-      card.hidden = filter !== 'all' && !categories.includes(filter);
-    });
-  });
-});
+const aboutMotionItems=document.querySelectorAll('.about-line-title,.about-feature,.core-values,.about-actions article,.about-footer');
+if(aboutMotionItems.length){if('IntersectionObserver' in window){const aboutObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');aboutObserver.unobserve(entry.target)}}),{threshold:.15,rootMargin:'0px 0px -45px'});aboutMotionItems.forEach(item=>aboutObserver.observe(item))}else aboutMotionItems.forEach(item=>item.classList.add('is-visible'))}
+
+if(document.body.classList.contains('home-page')){
+  const homeGroups=[
+    ['.welcome-grid>div:first-child','home-motion home-motion-left'],['.welcome-grid>div:last-child','home-motion home-motion-right'],
+    ['.category-panel','home-motion'],['.section-title','home-motion'],['.product-grid article','home-motion'],
+    ['.story-image','home-motion home-motion-left'],['.story-copy','home-motion home-motion-right'],
+    ['.recipe-grid article','home-motion'],['.quality-grid article','home-motion'],['.community>div,.community>form','home-motion']
+  ];
+  homeGroups.forEach(([selector,names])=>document.querySelectorAll(selector).forEach(item=>item.classList.add(...names.split(' '))));
+  const homeMotionItems=document.querySelectorAll('.home-motion');
+  if('IntersectionObserver' in window){const homeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');homeObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -35px'});homeMotionItems.forEach(item=>homeObserver.observe(item))}else homeMotionItems.forEach(item=>item.classList.add('motion-visible'));
+}
