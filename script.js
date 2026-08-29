@@ -51,3 +51,41 @@ if(document.body.classList.contains('home-page')){
   const homeMotionItems=document.querySelectorAll('.home-motion');
   if('IntersectionObserver' in window){const homeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');homeObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -35px'});homeMotionItems.forEach(item=>homeObserver.observe(item))}else homeMotionItems.forEach(item=>item.classList.add('motion-visible'));
 }
+
+if(document.querySelector('.director-grid')){
+  const boardMotionItems=document.querySelectorAll('.leadership-title,.director-card,.board-replace-note,.board-actions article');
+  boardMotionItems.forEach(item=>item.classList.add('board-motion'));
+  if('IntersectionObserver' in window){const boardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('board-visible');boardObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px'});boardMotionItems.forEach(item=>boardObserver.observe(item))}
+  else boardMotionItems.forEach(item=>item.classList.add('board-visible'));
+}
+
+if(document.querySelector('.ceo-content')){
+  const ceoMotionItems=document.querySelectorAll('.ceo-title,.ceo-intro,.ceo-photo,.ceo-copy,.ceo-page .board-actions article');
+  ceoMotionItems.forEach(item=>item.classList.add('ceo-motion'));
+  if('IntersectionObserver' in window){const ceoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ceo-visible');ceoObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -45px'});ceoMotionItems.forEach(item=>ceoObserver.observe(item))}
+  else ceoMotionItems.forEach(item=>item.classList.add('ceo-visible'));
+}
+
+if(document.querySelector('.committee-content')){
+  const committeeMotionItems=document.querySelectorAll('.committee-content .leadership-title,.committee-intro,.committee-card,.committee-content .board-replace-note,.committee-page .board-actions article');
+  committeeMotionItems.forEach(item=>item.classList.add('committee-motion'));
+  if('IntersectionObserver' in window){const committeeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('committee-visible');committeeObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -45px'});committeeMotionItems.forEach(item=>committeeObserver.observe(item))}
+  else committeeMotionItems.forEach(item=>item.classList.add('committee-visible'));
+}
+
+/* Consistent reveal animations for every remaining inner page. */
+if(!document.body.classList.contains('home-page')){
+  const animatedAlready='.about-line-title,.about-feature,.core-values,.about-actions article,.about-footer,.leadership-title,.director-card,.board-replace-note,.board-actions article,.ceo-title,.ceo-intro,.ceo-photo,.ceo-copy,.committee-intro,.committee-card';
+  const siteGroups=[
+    ['.page-hero>*,.about-banner-mark,.content-page>header,.section-title,.about-heading','site-motion'],
+    ['.content-split>img,.about-story-image,.product-detail-image,.story-cards article:nth-child(odd)','site-motion site-motion-left'],
+    ['.content-split>div,.about-story-copy,.product-detail-copy,.story-cards article:nth-child(even)','site-motion site-motion-right'],
+    ['.product-grid article,.recipe-detail-grid article,.value-cards article,.timeline article,.quality-grid article,.about-value-grid article,.journey-line article,.contact-grid>*,.footer-main>div','site-motion site-motion-stagger'],
+    ['.leader-profile .profile-photo','site-motion site-motion-left'],
+    ['.leader-profile .profile-copy','site-motion site-motion-right']
+  ];
+  siteGroups.forEach(([selector,names])=>document.querySelectorAll(selector).forEach(item=>{if(!item.matches(animatedAlready)&&!item.closest('.director-card,.committee-card,.board-actions'))item.classList.add(...names.split(' '))}));
+  const siteMotionItems=document.querySelectorAll('.site-motion');
+  if('IntersectionObserver' in window){const siteObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('site-motion-visible');siteObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -35px'});siteMotionItems.forEach(item=>siteObserver.observe(item))}
+  else siteMotionItems.forEach(item=>item.classList.add('site-motion-visible'));
+}
