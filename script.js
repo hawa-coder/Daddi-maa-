@@ -1,5 +1,8 @@
 const standardNavigation='<a href="about.html">About</a><div class="nav-item"><button>Our Management <i></i></button><div class="dropdown"><a href="founder.html">Our Founder</a><a href="board.html">Board of Directors</a><a href="ceo.html">Meet The CEO</a><a href="managing-committee.html">Managing Committee</a></div></div><a href="community.html">Daadi Maa Shares</a><div class="nav-item"><button>Products <i></i></button><div class="dropdown"><a href="products.html#mixes">Recipe Blends</a><a href="products.html#plain">Plain Spices</a><a href="products.html#salt">Salt Range</a></div></div><a href="partners.html">Partners</a><a href="recipes.html">Recipes</a><a href="contact.html">Contact Us</a>';
 document.querySelectorAll('.main-nav').forEach(nav=>nav.innerHTML=standardNavigation);
+const currentPage=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.main-nav a').forEach(link=>{if(link.getAttribute('href').split('#')[0]===currentPage){link.classList.add('is-current');link.setAttribute('aria-current','page')}});
+document.querySelectorAll('.main-nav .nav-item').forEach(item=>{if(item.querySelector('a.is-current'))item.classList.add('has-current')});
 
 const menuButton=document.querySelector('.menu-toggle');
 const navigation=document.querySelector('.main-nav');
