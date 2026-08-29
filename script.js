@@ -1,3 +1,16 @@
+document.querySelectorAll('.main-nav').forEach(nav=>{
+  const heritageLink=nav.querySelector('a[href="heritage.html"]');
+  const hasManagement=[...nav.querySelectorAll('.nav-item>button')].some(button=>button.textContent.trim().startsWith('Our Management'));
+  if(heritageLink&&!hasManagement){
+    const management=document.createElement('div');
+    management.className='nav-item';
+    management.innerHTML='<button>Our Management <i></i></button><div class="dropdown"><a href="founder.html">Our Founder</a><a href="board.html">Board of Directors</a><a href="ceo.html">Our CEO</a><a href="managing-committee.html">Managing Committee</a></div>';
+    heritageLink.replaceWith(management);
+  }else if(heritageLink){
+    heritageLink.remove();
+  }
+});
+
 const menuButton=document.querySelector('.menu-toggle');
 const navigation=document.querySelector('.main-nav');
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));navigation.classList.toggle('open',!open);document.body.classList.toggle('menu-open',!open)});
